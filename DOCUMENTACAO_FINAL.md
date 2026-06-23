@@ -93,14 +93,18 @@ O `README.md` foi substituído por uma documentação de entrega com:
 
 ## O que falta executar fora desta etapa
 
-O código está pronto, mas o push e a avaliação no LangSmith dependem de:
+O código está pronto. A nova tentativa de push leu as variáveis do `.env`, mas o LangSmith bloqueou a publicação pública porque o workspace ainda não tem um LangChain Hub handle configurado.
 
 ```text
-LANGSMITH_API_KEY
-USERNAME_LANGSMITH_HUB
+Cannot create a public prompt without first creating a LangChain Hub handle.
 ```
 
-Quando essas variáveis estiverem configuradas no `.env`, rode:
+Para resolver:
+
+1. Acesse `https://smith.langchain.com/prompts`.
+2. Crie um prompt público manualmente ou siga o fluxo do LangSmith para definir o Hub handle.
+3. Atualize `USERNAME_LANGSMITH_HUB` no `.env` com esse handle, não com o nome do projeto.
+4. Rode:
 
 ```bash
 python src/push_prompts.py

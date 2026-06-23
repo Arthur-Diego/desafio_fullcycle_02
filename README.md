@@ -99,14 +99,19 @@ Também foi validado que o `ChatPromptTemplate` gerado a partir do YAML usa apen
 
 O script `src/push_prompts.py` está implementado para publicar o prompt como público no LangSmith Hub, com descrição, tags e README do prompt.
 
-Neste ambiente, a execução do push foi bloqueada porque as variáveis abaixo não estavam disponíveis para o processo:
+Na validação local, o push chegou até a API do LangSmith, mas foi bloqueado porque o workspace ainda não possui um LangChain Hub handle público configurado:
 
 ```text
-LANGSMITH_API_KEY
-USERNAME_LANGSMITH_HUB
+Cannot create a public prompt without first creating a LangChain Hub handle.
 ```
 
-Após configurar essas variáveis no `.env`, execute:
+Para concluir, crie um handle público no LangSmith em:
+
+```text
+https://smith.langchain.com/prompts
+```
+
+Depois, configure `USERNAME_LANGSMITH_HUB` com esse handle e execute:
 
 ```bash
 python src/push_prompts.py
