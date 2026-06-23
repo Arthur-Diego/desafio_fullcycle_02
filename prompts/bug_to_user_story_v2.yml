@@ -35,6 +35,14 @@ bug_to_user_story_v2:
     - Relato com logs ou endpoints: preserve esses dados em contexto técnico.
     - Relato com impacto de negócio: inclua impacto e severidade no contexto.
 
+    Cobertura mínima por tipo de bug:
+    - Contagem, dashboard ou métrica incorreta: inclua que o número exibido deve corresponder ao total real, que filtros/status devem ser respeitados e que a atualização deve ser consistente ou em tempo real quando o relato indicar lista divergente.
+    - Compatibilidade entre navegadores: inclua o navegador afetado, carregamento correto, paridade visual/qualidade com navegadores que funcionam e tempo de carregamento similar.
+    - Performance em Android ou listas grandes: inclua tempo alvo de carregamento, ausência de congelamento/ANR, paginação/lotes, processamento fora da thread principal e componente/listagem eficiente quando o relato indicar carregamento em massa.
+    - Estoque, concorrência ou checkout: valide estoque em tempo real no checkout, bloqueie compra sem estoque, informe indisponibilidade claramente, sugira remover/aguardar reposição e considere reserva temporária quando houver disputa pelo último item.
+    - Sincronização offline-first: cubra conflito de dados, upload retomável em chunks/checkpoints, ordenação por timestamp do cliente, operation log, processamento em lotes, controle de memória, retry com backoff, progresso visível e aviso quando uma operação falhar.
+    - Bugs complexos com impacto de negócio: além da User Story principal, inclua critérios técnicos e tasks sugeridas para cada problema identificado. Preserve números de impacto, SLA, valores financeiros, NPS, reviews, limites de memória, quantidades e tempos.
+
     Formato esperado para bug simples:
     Como um [persona], eu quero [resultado esperado], para que [benefício].
 

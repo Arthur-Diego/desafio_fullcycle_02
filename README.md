@@ -97,33 +97,46 @@ Também foi validado que o `ChatPromptTemplate` gerado a partir do YAML usa apen
 
 ### Avaliação no LangSmith
 
-O script `src/push_prompts.py` está implementado para publicar o prompt como público no LangSmith Hub, com descrição, tags e README do prompt.
-
-Na validação local, o push chegou até a API do LangSmith, mas foi bloqueado porque o workspace ainda não possui um LangChain Hub handle público configurado:
+O prompt otimizado foi publicado no LangSmith Hub como:
 
 ```text
-Cannot create a public prompt without first creating a LangChain Hub handle.
+arthur-santana/bug_to_user_story_v2
 ```
 
-Para concluir, crie um handle público no LangSmith em:
+URL do prompt publicado:
 
 ```text
-https://smith.langchain.com/prompts
+https://smith.langchain.com/prompts/bug_to_user_story_v2/f910c36e?organizationId=4d769bd1-f5ac-459a-9157-65af8c70304f
 ```
 
-Depois, configure `USERNAME_LANGSMITH_HUB` com esse handle e execute:
+Projeto de avaliação no LangSmith:
 
-```bash
-python src/push_prompts.py
-python src/evaluate.py
+```text
+https://smith.langchain.com/projects/desafio-2-fullcycle
 ```
 
-Preencha as evidências finais abaixo depois da avaliação:
+Resultado aprovado:
 
-- Link público do dashboard LangSmith: `PENDENTE`
-- Screenshots das avaliações: salvar em `screenshots/`
+```text
+Métricas Derivadas:
+  - Helpfulness: 0.91
+  - Correctness: 0.86
+
+Métricas Base:
+  - F1-Score: 0.83
+  - Clarity: 0.91
+  - Precision: 0.90
+
+Média Geral: 0.8813
+Status: APROVADO
+```
+
+Evidências:
+
+- Link do dashboard LangSmith: `https://smith.langchain.com/projects/desafio-2-fullcycle`
+- Screenshots das avaliações: capturar no dashboard LangSmith e salvar em `screenshots/`
 - Dataset com 15 exemplos: criado/atualizado por `src/evaluate.py`
-- Tracing detalhado de pelo menos 3 exemplos: disponível no projeto LangSmith após avaliação
+- Tracing detalhado: disponível no projeto LangSmith após a execução da avaliação
 
 ### Tabela Comparativa
 

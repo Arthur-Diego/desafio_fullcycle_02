@@ -91,28 +91,44 @@ O `README.md` foi substituído por uma documentação de entrega com:
 - status de validação local;
 - campos para evidências do LangSmith.
 
-## O que falta executar fora desta etapa
+## Resultado da avaliação
 
-O código está pronto. A nova tentativa de push leu as variáveis do `.env`, mas o LangSmith bloqueou a publicação pública porque o workspace ainda não tem um LangChain Hub handle configurado.
+Depois de configurar o Hub handle público e atualizar o `.env`, o push funcionou.
+
+Prompt publicado:
 
 ```text
-Cannot create a public prompt without first creating a LangChain Hub handle.
+arthur-santana/bug_to_user_story_v2
 ```
 
-Para resolver:
+URL do prompt:
 
-1. Acesse `https://smith.langchain.com/prompts`.
-2. Crie um prompt público manualmente ou siga o fluxo do LangSmith para definir o Hub handle.
-3. Atualize `USERNAME_LANGSMITH_HUB` no `.env` com esse handle, não com o nome do projeto.
-4. Rode:
-
-```bash
-python src/push_prompts.py
-python src/evaluate.py
+```text
+https://smith.langchain.com/prompts/bug_to_user_story_v2/f910c36e?organizationId=4d769bd1-f5ac-459a-9157-65af8c70304f
 ```
 
-Depois, capture:
+Resultado final:
 
-- link público do dashboard LangSmith;
-- screenshots das notas;
-- evidências de tracing de pelo menos 3 exemplos.
+```text
+Helpfulness: 0.91
+Correctness: 0.86
+F1-Score: 0.83
+Clarity: 0.91
+Precision: 0.90
+Média Geral: 0.8813
+Status: APROVADO
+```
+
+Projeto LangSmith:
+
+```text
+https://smith.langchain.com/projects/desafio-2-fullcycle
+```
+
+## O que falta fazer manualmente
+
+Agora falta apenas capturar as evidências visuais pedidas no desafio:
+
+- screenshot das métricas aprovadas;
+- screenshot ou link do dataset com 15 exemplos;
+- screenshot ou link de traces detalhados de pelo menos 3 exemplos.
